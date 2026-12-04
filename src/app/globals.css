@@ -1,0 +1,230 @@
+@import "tailwindcss";
+
+:root {
+  --color-turquoise: #287f80;
+  --color-turquoise-dark: #1f6566;
+  --color-olive: #657653;
+  --color-olive-dark: #526043;
+  --color-off-white: #f7f5ef;
+  --color-beige: #d8c8ae;
+  --color-terracotta: #a66f50;
+  --color-charcoal: #2c2a26;
+  --color-muted: #6b675f;
+  --color-surface: #fffcf7;
+  --color-border: color-mix(in srgb, var(--color-beige) 70%, transparent);
+
+  --background: var(--color-off-white);
+  --foreground: var(--color-charcoal);
+
+  --radius-organic: 1.75rem 2.5rem 1.5rem 2.25rem;
+  --radius-soft: 1.25rem;
+  --shadow-soft: 0 18px 40px -28px rgb(44 42 38 / 0.28);
+  --section-space: clamp(4rem, 8vw, 7rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-turquoise: var(--color-turquoise);
+  --color-turquoise-dark: var(--color-turquoise-dark);
+  --color-olive: var(--color-olive);
+  --color-olive-dark: var(--color-olive-dark);
+  --color-off-white: var(--color-off-white);
+  --color-beige: var(--color-beige);
+  --color-terracotta: var(--color-terracotta);
+  --color-charcoal: var(--color-charcoal);
+  --color-muted: var(--color-muted);
+  --color-surface: var(--color-surface);
+  --color-border: var(--color-border);
+  --font-sans: var(--font-vazirmatn);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-vazirmatn), "Tahoma", "Segoe UI", sans-serif;
+    line-height: 1.8;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--color-turquoise) 28%, white);
+    color: var(--color-charcoal);
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-turquoise);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .clay-texture {
+    background-color: var(--color-off-white);
+    background-image:
+      radial-gradient(
+        circle at 12% 18%,
+        color-mix(in srgb, var(--color-beige) 35%, transparent) 0,
+        transparent 42%
+      ),
+      radial-gradient(
+        circle at 88% 8%,
+        color-mix(in srgb, var(--color-turquoise) 8%, transparent) 0,
+        transparent 36%
+      ),
+      radial-gradient(
+        circle at 70% 90%,
+        color-mix(in srgb, var(--color-olive) 10%, transparent) 0,
+        transparent 40%
+      );
+  }
+
+  .section-space {
+    padding-block: var(--section-space);
+  }
+
+  .organic-panel {
+    border-radius: var(--radius-organic);
+    overflow: hidden;
+  }
+
+  .organic-curve {
+    border-radius: 48% 52% 45% 55% / 42% 48% 52% 58%;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.85rem;
+    padding-inline: 1.35rem;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .btn:active {
+    transform: translateY(1px);
+  }
+
+  .btn-primary {
+    background: var(--color-turquoise);
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: var(--color-turquoise-dark);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--color-olive);
+    border: 1.5px solid var(--color-olive);
+  }
+
+  .btn-secondary:hover {
+    background: color-mix(in srgb, var(--color-olive) 10%, transparent);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-charcoal);
+    border: 1px solid transparent;
+  }
+
+  .btn-ghost:hover {
+    border-color: color-mix(in srgb, var(--color-charcoal) 20%, transparent);
+  }
+
+  .text-link {
+    color: var(--color-turquoise);
+    text-decoration: underline;
+    text-decoration-color: color-mix(in srgb, var(--color-turquoise) 40%, transparent);
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .text-link:hover {
+    text-decoration-color: var(--color-turquoise);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    color: var(--color-olive);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .sample-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-beige) 45%, white);
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+
+  .field {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    background: var(--color-surface);
+    border-radius: 0.85rem;
+    padding: 0.85rem 1rem;
+    color: var(--color-charcoal);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .field:focus {
+    outline: none;
+    border-color: var(--color-turquoise);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-turquoise) 18%, transparent);
+  }
+
+  .field-error {
+    border-color: var(--color-terracotta);
+  }
+
+  .prose-fa {
+    max-width: 65ch;
+  }
+
+  .prose-fa p + p {
+    margin-top: 1rem;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
