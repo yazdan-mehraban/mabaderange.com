@@ -1,0 +1,29 @@
+---
+# Mabade Rang — cPanel Git Version Control deployment
+#
+# Repository (source checkout):
+#   /home/mabadran/repositories/mabaderange.com
+#
+# Application root (Node.js app — NOT a blind public_html dump):
+#   /home/mabadran/apps/mabaderange.com
+#
+# CONFIRM before first deploy:
+#   1. DEPLOYPATH matches cPanel → Setup Node.js App → Application root
+#   2. Domain traffic is routed to that Node.js app (Passenger / Node Selector)
+#   3. Production secrets live only in the app env (or app-root .env), never in Git
+#   4. rsync exists on the host (/usr/bin/rsync)
+#
+# This file only syncs application source. It does NOT:
+#   - run npm / node / prisma
+#   - build Next.js
+#   - apply database migrations
+#   - install dependencies
+# Those steps must be done separately in Setup Node.js App / SSH after deploy.
+#
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/mabadran/apps/mabaderange.com
+    - /bin/mkdir -p $DEPLOYPATH/public/uploads $DEPLOYPATH/tmp
+    - /usr/bin/rsync -a --delete --exclude='.git/' --exclude='.env' --exclude='.env.local' --exclude='.env.production' --exclude='.env.development' --exclude='.env*.local' --exclude='.credentials/' --exclude='node_modules/' --exclude='.next/' --exclude='public/uploads/' --exclude='.DS_Store' --exclude='*.pem' --exclude='coverage/' --exclude='.vercel/' --exclude='.cursor/' --exclude='tsconfig.tsbuildinfo' --exclude='npm-debug.log*' --exclude='yarn-error.log*' --exclude='.pnpm-debug.log*' ./ $DEPLOYPATH/
+    - /bin/chmod 700 /home/mabadran/repositories/mabaderange.com
+    - /bin/touch $DEPLOYPATH/tmp/restart.txt
